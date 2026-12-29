@@ -39,7 +39,7 @@ function insets() {
   const out = { top: 0, right: 0, bottom: 0, left: 0 }, w = innerWidth, h = innerHeight;
   document.querySelectorAll<HTMLElement>('[data-cover]').forEach(el => {
     const r = el.getBoundingClientRect(); if (!r.width) return;
-    const side = el.dataset.cover === 'side' ? (r.width > w * 0.6 ? 'bottom' : r.left < w / 2 ? 'left' : 'right') : el.dataset.cover;
+    const side = el.dataset.cover === 'side' ? (r.width > w * 0.6 ? 'bottom' : r.left + r.right < w ? 'left' : 'right') : el.dataset.cover;
     if (side === 'top') out.top = Math.max(out.top, r.bottom); if (side === 'bottom') out.bottom = Math.max(out.bottom, h - r.top);
     if (side === 'left') out.left = Math.max(out.left, r.right); if (side === 'right') out.right = Math.max(out.right, w - r.left);
   });
